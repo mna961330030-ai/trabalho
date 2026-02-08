@@ -1,0 +1,372 @@
+><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>GlossPen ✨</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #e6d9ff);
+}
+
+header {
+  background: #ff69b4;
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+button {
+  background: #ff69b4;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff1493;
+}
+
+/* HOME */
+#home {
+  padding: 40px;
+  text-align: center;
+}
+
+.produtos {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.produto {
+  background: white;
+  border-radius: 15px;
+  width: 250px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.produto img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.produto h3 {
+  color: #ff69b4;
+}
+
+/* PÁGINA DO PRODUTO */
+#produto {
+  display: none;
+  padding: 40px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.imagem-produto img {
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.info h1 {
+  color: #ff69b4;
+}
+
+.preco {
+  font-size: 1.8em;
+  color: #ff1493;
+}
+
+.estrelas {
+  color: gold;
+  font-size: 20px;
+}
+
+footer {
+  background: #ff69b4;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Pink shine ✨</h1>
+  <p>Compre suas canetas de gloss aqui. Temos canetas exclusiva e inovadoras.</p>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <h2>Nossos Produtos</h2>
+
+  <div class="produtos">
+    <!-- PRODUTO 1 -->
+    <div class="produto">
+      <img src="Star pen.png" alt="">
+      <h3>Star pen 💜</h3>
+      <p>Caneta galáctica com brilho.</p>
+      <button onclick="abrirProduto('estrela')">Ver produto</button>
+    </div>
+
+    <!-- PRODUTO 2 -->
+    <div class="produto">
+      <img src="Lip pen.jpg" alt="">
+      <h3>Lip pen 🧡</h3>
+      <p>Caneta charmosa com glitter.</p>
+      <button onclick="abrirProduto('coracao')">Ver produto</button>
+    </div>
+
+    <!-- PRODUTO 3 -->
+    <div class="produto">
+      <img src="Dark pen.jpg" alt="">
+      <h3>Dark pen 🖤</h3>
+      <p>Caneta estilosa com tema dark.</p>
+      <button onclick="abrirProduto('dark')">Ver produto</button>
+    </div>
+
+        <!-- PRODUTO 4 -->
+    <div class="produto">
+      <img src="Gloz pen.jpg" alt="">
+      <h3>Gloz pen 🩷</h3>
+      <p>Caneta estilosa e charmosa.</p>
+      <button onclick="abrirProduto('gloz')">Ver produto</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PRODUTO DETALHES -->
+<section id="produto">
+  <button onclick="voltar()">⬅ Voltar</button>
+
+  <div class="container">
+    <div class="image.png">
+  <img id="imgProduto1" src="">
+    <br><br>
+  <img id="imgProduto2" src="">
+  </div>
+
+    <div class="info">
+  <h1 id="nomeProduto"></h1>
+  <div class="estrelas">⭐⭐⭐⭐⭐</div>
+  <p class="preco" id="precoProduto"></p>
+
+  <img id="fotoPreco" src="" style="width:150px; border-radius:15px; margin:10px 0;">
+
+  <p id="descProduto"></p>
+
+
+      <ul id="listaDetalhes"></ul>
+
+      <button onclick="comprar()">Adicionar ao carrinho 🛒</button>
+    </div>
+  </div>
+</section>
+
+<!-- CARRINHO -->
+<div id="carrinho" style="
+display:none;
+position:fixed;
+right:20px;
+top:80px;
+width:250px;
+background:white;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+padding:15px;
+">
+
+<hr>
+
+<h4>📋 Seus dados</h4>
+
+<input type="text" id="nomeCliente" placeholder="Seu nome"
+style="width:100%; margin-bottom:8px; padding:6px; border-radius:8px; border:1px solid #ccc;">
+
+<input type="text" id="telefoneCliente" placeholder="Telefone"
+style="width:100%; margin-bottom:8px; padding:6px; border-radius:8px; border:1px solid #ccc;">
+
+<input type="text" id="enderecoCliente" placeholder="Endereço"
+style="width:100%; margin-bottom:10px; padding:6px; border-radius:8px; border:1px solid #ccc;">
+
+<button onclick="finalizarCompra()">Finalizar compra ✅</button>
+
+
+<h3>🛒 Carrinho</h3>
+<ul id="listaCarrinho"></ul>
+
+<button onclick="fecharCarrinho()">Fechar</button>
+</div>
+
+
+<footer>
+  <p>© 2026 GlossPen</p>
+</footer>
+
+<script>
+
+let carrinho = [];
+let produtoAtual = "";
+
+
+function abrirProduto(tipo) {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("produto").style.display = "block";
+
+  if (tipo === "coracao") {
+    produtoAtual = "Lip pen 💖";
+
+    document.getElementById("fotoPreco").src = "Lip pen.jpg";
+    document.getElementById("nomeProduto").innerText = "Lip pen 💖";
+    document.getElementById("precoProduto").innerText = "R$ 39,90";
+    document.getElementById("descProduto").innerText =
+      "Caneta com glitter flutuante, pingente tivo e design kawaii.";
+    document.getElementById("listaDetalhes").innerHTML = `
+      <li>💗 Design exclusivo</li>
+      <li>✨ Glitter líquido</li>
+      <li>⭐ Pingente decorativo</li>
+      <li>🖊️ Escrita suave</li>`;
+  }
+
+  if (tipo === "estrela") {
+
+    produtoAtual = "Star pen 💜";
+
+
+    document.getElementById("fotoPreco").src =
+  "Star pen.png";
+
+    
+    document.getElementById("nomeProduto").innerText =
+    "Star pen 💜";
+    document.getElementById("precoProduto").innerText = "R$ 42,90";
+    document.getElementById("descProduto").innerText =
+      "Caneta inspirada no espaço, com glitter roxo e pingente em formato de coração.";
+    document.getElementById("listaDetalhes").innerHTML = `
+      <li>⭐ Tema galáctico</li>
+      <li>💜 Glitter roxo brilhante</li>
+      <li>💎 Pingente de coração</li>
+      <li>🖊️ Escrita confortável</li>`;
+  }
+
+  if (tipo === "dark") {
+
+    produtoAtual = "Dark Pen 🖤";
+
+  document.getElementById("fotoPreco").src = "Dark pen.jpg";
+  
+  document.getElementById("nomeProduto").innerText =
+    "Dark Pen 🖤";
+
+  document.getElementById("precoProduto").innerText =
+    "R$ 44,90";
+
+  document.getElementById("descProduto").innerText =
+    "Caneta com estilo dark, acabamento preto e glitter elegante.";
+
+  document.getElementById("listaDetalhes").innerHTML = `
+    <li>🖤 Design dark exclusivo</li>
+    <li>✨ Glitter preto</li>
+    <li>🌙 Estilo moderno</li>
+    <li>🖊️ Escrita macia</li>`;
+  }
+  if (tipo === "gloz") {
+
+    produtoAtual = "Gloz Pen 🩷";
+
+  document.getElementById("fotoPreco").src =
+  "Gloz pen.jpg";
+
+
+  document.getElementById("nomeProduto").innerText =
+    "Gloz Pen 🩷";
+
+  document.getElementById("precoProduto").innerText =
+    "R$ 41,90";
+
+  document.getElementById("descProduto").innerText =
+    "Caneta delicada e brilhante, perfeita para quem ama estilo e charme.";
+
+  document.getElementById("listaDetalhes").innerHTML = `
+    <li>🩷 Design elegante</li>
+    <li>✨ Acabamento brilhante</li>
+    <li>🌸 Estilo delicado</li>
+    <li>🖊️ Escrita suave</li>`;
+}
+
+
+}
+
+function voltar() {
+  document.getElementById("produto").style.display = "none";
+  document.getElementById("home").style.display = "block";
+}
+
+function comprar() {
+  carrinho.push(produtoAtual);
+
+  let lista = document.getElementById("listaCarrinho");
+  lista.innerHTML = "";
+
+  carrinho.forEach(produto => {
+    let item = document.createElement("li");
+    item.innerText = produto;
+    lista.appendChild(item);
+  });
+
+
+  
+  document.getElementById("carrinho").style.display = "block";
+}
+
+function fecharCarrinho() {
+  document.getElementById("carrinho").style.display = "none";
+}
+
+function finalizarCompra() {
+  let nome = document.getElementById("nomeCliente").value;
+  let telefone = document.getElementById("telefoneCliente").value;
+  let endereco = document.getElementById("enderecoCliente").value;
+
+  if (nome === "" || telefone === "" || endereco === "") {
+    alert("Preencha todos os dados para finalizar a compra.");
+    return;
+  }
+
+  alert(
+    "✅ Pedido realizado!\n\n" +
+    "Cliente: " + nome +
+    "\nTelefone: " + telefone +
+    "\nEndereço: " + endereco +
+    "\n\nObrigado pela compra 💖"
+  );
+
+  carrinho = [];
+  document.getElementById("listaCarrinho").innerHTML = "";
+  document.getElementById("carrinho").style.display = "none";
+}
+
+
+</script>
+
+</body>
+</html>
